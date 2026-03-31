@@ -1,0 +1,138 @@
+/* ===== Body ===== */
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  background-image: url("bg.png");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("bg.png");
+  background-size: cover;
+  background-position: center;
+  filter: blur(16px) brightness(0.4);
+  transform: scale(1.1);
+  z-index: 0;
+}
+
+/* ===== Карточка ===== */
+.card {
+  background: rgba(60,0,0,0.6);
+  padding: 40px;
+  border-radius: 20px;
+  text-align: center;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 0 40px rgba(116,8,2,0.2), 0 0 80px rgba(95,24,2,0.1);
+  animation: fade 1s ease;
+  position: relative;
+  z-index: 2;
+  transform: translateY(-20px);
+}
+
+h1 { margin:0; font-size:32px; letter-spacing:2px; }
+.bio { opacity:0.6; margin-bottom:30px; }
+
+/* ===== Кнопки ===== */
+.buttons { display:flex; flex-direction:column; gap:20px; }
+
+.glass-button {
+  padding:12px;
+  width:220px;
+  border: 2px solid rgba(255,50,50,0.8);
+  border-radius:14px;
+  background: rgba(255,0,0,0.25);
+  color:white;
+  font-size:14px;
+  cursor:pointer;
+  backdrop-filter: blur(10px);
+  position:relative;
+  overflow:hidden;
+  transition:0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-button .glint {
+  position:absolute;
+  top:0; left:-75%; width:50%; height:100%;
+  background: rgba(255,255,255,0.15);
+  transform: skewX(-25deg);
+  pointer-events:none;
+  transition:left 0.5s ease;
+}
+
+.glass-button:hover .glint { left:125%; }
+.glass-button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 10px rgba(255,100,100,0.4), 0 0 20px rgba(255,60,60,0.2);
+}
+
+.discord-button {
+  padding:12px;
+  width:220px;
+  border-radius:14px;
+  background: rgba(255,255,255,0.12);
+  border:2px solid rgba(255,255,255,0.5);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:14px;
+  cursor:pointer;
+  color:white;
+  backdrop-filter: blur(10px);
+}
+
+.discord-button .username { color:white; }
+.discord-button .discord-label { background:white; color:black; padding:2px 8px; border-radius:6px; font-weight:bold; font-size:12px; }
+.discord-button:hover { transform:none; box-shadow:none; }
+
+/* ===== Аудиоплеер отдельно ===== */
+.audio-player-container {
+  margin-top: 30px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  background: rgba(255,0,0,0.2);
+  padding: 10px 20px;
+  border-radius: 16px;
+  border: 2px solid rgba(255,50,50,0.8);
+  backdrop-filter: blur(10px);
+}
+
+.audio-player-container button {
+  border:2px solid rgba(255,50,50,0.8);
+  background: rgba(255,0,0,0.25);
+  color:white;
+  padding:6px 10px;
+  border-radius:12px;
+  font-size:14px;
+  cursor:pointer;
+  backdrop-filter: blur(8px);
+}
+
+.audio-player-container input[type=range] {
+  width:120px;
+  accent-color:red;
+  cursor:pointer;
+  border-radius:6px;
+}
+
+.audio-player-container #time { font-size:12px; color:white; }
+
+/* ===== Частицы ===== */
+#particles { position:fixed; width:100%; height:100%; top:0; left:0; z-index:0; }
+.particle { position:absolute; top:-10px; background:white; border-radius:50%; filter:blur(2px); animation:fall linear forwards; }
+.button-particle { position:absolute; border-radius:50%; background:red; filter:blur(1.5px); pointer-events:none; z-index:5; }
+
+@keyframes fall { to { transform:translateY(110vh); } }
+@keyframes fade { from {opacity:0; transform:translateY(20px);} to {opacity:1; transform:translateY(0);} }

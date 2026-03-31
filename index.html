@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>bio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="particles"></div>
+
+<div class="card">
+  <h1>Iar0slav</h1>
+  <p class="bio">Пишу кастом моды на майн!</p>
+
+  <div class="buttons">
+    <button class="glass-button" onclick="go('tg')">
+      Telegram
+      <span class="glint"></span>
+    </button>
+
+    <button class="glass-button" onclick="go('yt')">
+      YouTube
+      <span class="glint"></span>
+    </button>
+
+    <button class="discord-button" onclick="go('dc')">
+      <span class="username">avalecoulles</span>
+      <span class="discord-label">Discord</span>
+    </button>
+  </div>
+</div>
+
+<!-- Кастомный аудиоплеер отдельно -->
+<div class="audio-player-container">
+  <button id="playPause">Play</button>
+  <input type="range" id="seekBar" min="0" value="0">
+  <span id="time">0:00 / 0:00</span>
+  <button id="muteBtn">Mute</button>
+</div>
+
+<audio id="audio" src="song.mp3"></audio>
+
+<script>
+function go(type) {
+  if (type === 'tg') window.open('https://t.me/Rivverrry');
+  if (type === 'dc') window.open('https://discord.gg/avalecoulles');
+  if (type === 'yt') window.open('https://youtube.com/@mogger4598');
+}
+
+// частицы фона
+const container = document.getElementById('particles');
+function createParticle() {
+  const p = document.createElement('div');
+  p.classList.add('particle');
+  const size = Math.random() * 6 + 2;
+  p.style.width = size + 'px';
+  p.style.height = size + 'px';
+  p.style.left = Math.random() * window.innerWidth + 'px';
+  const duration = Math.random() * 5 + 5;
+  p.style.animationDuration = duration + 's';
+  p.style.opacity = Math.random() * 0.4 + 0.2;
+  container.appendChild(p);
+  setTimeout(() => p.remove(), duration * 1000);
+}
+setInterval(createParticle, 120);
+
+// красные частицы при hover на glass-buttons
+document.querySelectorAll('.glass-button').forEach(button => {
+  button.addEventListener('mouseenter', () => {
+    const rect = button.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+
+    for (let i = 0; i < 15; i++) {
+      const particle = document.createElement('div');
+      particle.classList.add('button-particle');
+      const size = Math.random() * 4 + 2;
+      particle.style.width = size + 'px';
+      particle.style.height = size + 'px';
+      particle.style.left = centerX + 'px';
+      particle.style.top = centerY + 'px';
+      document.body.appendChild(particle);
+
+      const angle = Math.random() * 2 * Math.PI;
+      const distance = Math.random() * 80 + 30;
+      const dx = Math.cos(angle) * distance;
+      const dy = Math.sin(angle) * distance;
+      const duration = Math.random() * 0.7 + 0.5;
+
+      particle.animate([
+        { transform: `translate(0px,0px)`, opacity: 1 },
+        { transform: `translate(${dx}px, ${dy}px)`, opacity: 0 }
+      ], { duration: duration * 1000, easing: 'ease-out' });
+
+      setTimeout(() => particle.remove(), duration*1000);
+    }
+  });
+});
+
+// Кастомный аудиоплеер
+const audio = document.getElementById('audio');
+const playBtn = document.getElementById('playPause');
+const seekBar = document.getElementById('seekBar');
+const time = document.getElementById('time');
+const muteBtn = document.getElementById('muteBtn');
+
+playBtn.addEventListener('click', () => {
+  if (audio.paused) {
+    audio.play();
+    playBtn.textContent = 'Pause';
+  } else {
+    audio.pause();
+    playBtn.textContent = 'Play';
+  }
+});
+
+audio.addEventListener('timeupdate', () => {
+  seekBar.value = (audio.currentTime / audio.duration) * 100 || 0;
+  const formatTime = t => Math.floor(t/60) + ':' + String(Math.floor(t%60)).padStart(2,'0');
+  time.textContent = `${formatTime(audio.currentTime)} / ${formatTime(audio.duration || 0)}`;
+});
+
+seekBar.addEventListener('input', () => {
+  audio.currentTime = (seekBar.value/100) * audio.duration;
+});
+
+muteBtn.addEventListener('click', () => {
+  audio.muted = !audio.muted;
+  muteBtn.textContent = audio.muted ? 'Unmute' : 'Mute';
+});
+</script>
+
+</body>
+</html>
